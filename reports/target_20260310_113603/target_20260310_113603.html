@@ -1,0 +1,318 @@
+
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <title>WebHunter Pro: http://target.com</title>
+            <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+            <script>mermaid.initialize({startOnLoad:true, theme: 'dark'});</script>
+            <style>
+                body { font-family: 'Inter', system-ui, -apple-system, sans-serif; margin: 0; padding: 20px; background-color: #0d1117; color: #c9d1d9; }
+                h1, h2, h3 { color: #58a6ff; }
+                .container { max-width: 1000px; margin: 0 auto; background: #161b22; padding: 30px; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.5); border: 1px solid #30363d; }
+                .summary-box { display: flex; justify-content: space-around; margin-bottom: 30px; padding: 20px; background: #0d1117; border-radius: 10px; border: 1px solid #30363d; }
+                .stat { text-align: center; }
+                .stat-number { font-size: 28px; font-weight: 800; color: #f0f6fc; }
+                .vuln { border: 1px solid #30363d; padding: 20px; margin-bottom: 20px; border-radius: 8px; background: #0d1117; transition: transform 0.2s; }
+                .vuln:hover { transform: translateY(-2px); border-color: #58a6ff; }
+                .critical { border-left: 6px solid #f85149; }
+                .high { border-left: 6px solid #f0883e; }
+                .medium { border-left: 6px solid #d29922; }
+                .low { border-left: 6px solid #388bfd; }
+                .badge { padding: 4px 12px; border-radius: 20px; color: white; font-weight: bold; font-size: 13px; text-transform: uppercase; }
+                .badge-critical { background-color: #f85149; }
+                .badge-high { background-color: #f0883e; }
+                .badge-medium { background-color: #d29922; color: #0d1117; }
+                .badge-low { background-color: #388bfd; }
+                details { margin-top: 15px; background: #161b22; padding: 12px; border-radius: 6px; border: 1px solid #30363d; }
+                summary { cursor: pointer; font-weight: 600; color: #58a6ff; }
+                pre { background: #0d1117; padding: 15px; border-radius: 6px; border: 1px solid #30363d; color: #79c0ff; overflow-x: auto; }
+                .ai-box { background: #090c10; border: 1px solid #58a6ff; padding: 25px; border-radius: 10px; margin-bottom: 40px; border-left: 12px solid #58a6ff; position: relative; overflow: hidden; }
+                .ai-box::after { content: "AI INSIGHT"; position: absolute; top: 10px; right: -25px; background: #58a6ff; color: #0d1117; padding: 5px 40px; transform: rotate(45deg); font-weight: 900; font-size: 10px; }
+                .attack-map { background: #0d1117; border: 1px solid #30363d; padding: 20px; border-radius: 10px; margin-bottom: 40px; text-align: center; }
+                .insight-item { margin-bottom: 25px; border-bottom: 1px solid #30363d; padding-bottom: 15px; }
+                .insight-title { font-size: 1.25em; font-weight: bold; color: #58a6ff; }
+                .insight-observation { margin: 10px 0; color: #8b949e; line-height: 1.6; font-style: italic; }
+                .insight-action { color: #3fb950; background: rgba(63, 185, 80, 0.1); padding: 10px 15px; border-radius: 6px; border: 1px solid rgba(63, 185, 80, 0.2); margin-top: 10px; display: block; }
+            </style>
+        </head>
+        <body>
+            <div class="container">
+                <h1 style="margin-top:0;">🛡️ WebHunter Pro Report</h1>
+                <p><strong>Target Audit:</strong> <span style="color: #79c0ff">http://target.com</span></p>
+                <p><strong>Scan Date:</strong> 2026-03-10 | 11:37:58</p>
+                
+                <div class="summary-box">
+                    <div class="stat"><div class="stat-number">10</div><div style="color: #8b949e">Total Findings</div></div>
+                    <div class="stat"><div class="stat-number" style="color: #f85149">3</div><div style="color: #8b949e">Critical</div></div>
+                    <div class="stat"><div class="stat-number" style="color: #f0883e">2</div><div style="color: #8b949e">High</div></div>
+                    <div class="stat"><div class="stat-number" style="color: #d29922">4</div><div style="color: #8b949e">Medium</div></div>
+                    <div class="stat"><div style="color: #8b949e">Health Posture</div><div class="stat-number" style="color: #3fb950">Poor</div></div>
+                </div>
+        
+                <div class="attack-map">
+                    <h2 style="margin-top:0;">⚡ Calculated Attack Path</h2>
+                    <p style="color: #8b949e; margin-bottom: 20px;">The engine has identified the following potential kill-chain based on discovered vulnerabilities.</p>
+                    <div class="mermaid">
+graph TD
+    Attacker((Attacker)):::attacker
+    classDef attacker fill:#f85149,stroke:#fff,stroke-width:2px,color:#fff;
+    classDef step fill:#161b22,stroke:#58a6ff,stroke-width:2px,color:#c9d1d9;
+    classDef critical fill:#f85149,stroke:#fff,stroke-width:2px,color:#fff;
+    Attacker -->|Exploits Vector| V1["Server-Side Request Forgery (SSRF)"]:::step
+    V1 -->|Compromise| System("System Compromised"):::critical
+
+                    </div>
+                </div>
+            
+                <div class="ai-box">
+                    <h2 style="margin-top:0;">🧠 AI Security Strategic Analysis</h2>
+                    <p style="color: #8b949e; margin-bottom: 25px;">Engine analysis complete. Below are strategic insights and complex attack scenarios found by the AI logic.</p>
+        
+                    <div class="insight-item">
+                        <div class="insight-title">Mass CSRF Vulnerability Chain</div>
+                        <div class="insight-observation">" The tool detected 3 forms without CSRF protection. This suggests a systemic failure in the application's state-change security logic. "</div>
+                        <div class="insight-action"><strong>Strategic Recommendation:</strong> Implement a global Anti-CSRF middleware (e.g., CSRF tokens or SameSite=Strict cookies) rather than patching individual forms.</div>
+            
+                    </div>
+            
+                </div>
+
+                <h2>🔍 Vulnerability Details</h2>
+        
+            <div class="vuln medium">
+                <h3><span class="badge badge-medium">MEDIUM</span> Cross-Site Request Forgery (CSRF)</h3>
+                <p style="margin-bottom: 5px;"><strong>Technical Risk:</strong> Missing Anti-CSRF Token</p>
+                <p style="font-family: monospace; color: #8b949e; background: #0d1117; padding: 5px; border-radius: 4px;">http://target.com</p>
+                
+                <details>
+                    <summary>Business Impact</summary>
+                    <p style="color: #c9d1d9;">Attacker can force authenticated users to perform unwanted actions (e.g., password change, fund transfer).</p>
+                </details>
+                
+                <details>
+                    <summary>Technical Evidence</summary>
+                    <pre><form class="styles_searchForm__MIBJO" action="/s" method="get"><input aria-label="What can we help ...</pre>
+                </details>
+            
+                <details open style="border-color: #3fb950;">
+                    <summary style="color: #3fb950;">Expert Remediation Guide</summary>
+                    <ul style="color: #c9d1d9; margin-top: 10px;">
+            <li>Implement anti-CSRF tokens in all state-changing forms.</li><li>Use SameSite cookie attribute (Strict or Lax).</li><li>Verify Origin and Referer headers.</li>
+                    </ul>
+                </details>
+            </div>
+            
+            <div class="vuln medium">
+                <h3><span class="badge badge-medium">MEDIUM</span> Cross-Site Request Forgery (CSRF)</h3>
+                <p style="margin-bottom: 5px;"><strong>Technical Risk:</strong> Missing Anti-CSRF Token</p>
+                <p style="font-family: monospace; color: #8b949e; background: #0d1117; padding: 5px; border-radius: 4px;">http://target.com</p>
+                
+                <details>
+                    <summary>Business Impact</summary>
+                    <p style="color: #c9d1d9;">Attacker can force authenticated users to perform unwanted actions (e.g., password change, fund transfer).</p>
+                </details>
+                
+                <details>
+                    <summary>Technical Evidence</summary>
+                    <pre><form class="styles_searchForm__MIBJO styles_singleIcon__lf51J" action="/s" method="GET"><input clas...</pre>
+                </details>
+            
+                <details open style="border-color: #3fb950;">
+                    <summary style="color: #3fb950;">Expert Remediation Guide</summary>
+                    <ul style="color: #c9d1d9; margin-top: 10px;">
+            <li>Implement anti-CSRF tokens in all state-changing forms.</li><li>Use SameSite cookie attribute (Strict or Lax).</li><li>Verify Origin and Referer headers.</li>
+                    </ul>
+                </details>
+            </div>
+            
+            <div class="vuln medium">
+                <h3><span class="badge badge-medium">MEDIUM</span> Cross-Site Request Forgery (CSRF)</h3>
+                <p style="margin-bottom: 5px;"><strong>Technical Risk:</strong> Missing Anti-CSRF Token</p>
+                <p style="font-family: monospace; color: #8b949e; background: #0d1117; padding: 5px; border-radius: 4px;">http://target.com</p>
+                
+                <details>
+                    <summary>Business Impact</summary>
+                    <p style="color: #c9d1d9;">Attacker can force authenticated users to perform unwanted actions (e.g., password change, fund transfer).</p>
+                </details>
+                
+                <details>
+                    <summary>Technical Evidence</summary>
+                    <pre><form><div class="styles_inputButtonWrapper__fROKz "><div class="styles_inputWrapper__uXZ0D styles_n...</pre>
+                </details>
+            
+                <details open style="border-color: #3fb950;">
+                    <summary style="color: #3fb950;">Expert Remediation Guide</summary>
+                    <ul style="color: #c9d1d9; margin-top: 10px;">
+            <li>Implement anti-CSRF tokens in all state-changing forms.</li><li>Use SameSite cookie attribute (Strict or Lax).</li><li>Verify Origin and Referer headers.</li>
+                    </ul>
+                </details>
+            </div>
+            
+            <div class="vuln low">
+                <h3><span class="badge badge-low">LOW</span> Missing Security Header</h3>
+                <p style="margin-bottom: 5px;"><strong>Technical Risk:</strong> Missing Security Header: Permissions-Policy</p>
+                <p style="font-family: monospace; color: #8b949e; background: #0d1117; padding: 5px; border-radius: 4px;">http://target.com</p>
+                
+                <details>
+                    <summary>Business Impact</summary>
+                    <p style="color: #c9d1d9;">Increases attack surface for XSS, Clickjacking, or other client-side attacks.</p>
+                </details>
+                
+                <details>
+                    <summary>Technical Evidence</summary>
+                    <pre>Header not found in response</pre>
+                </details>
+            
+                <details open style="border-color: #3fb950;">
+                    <summary style="color: #3fb950;">Expert Remediation Guide</summary>
+                    <ul style="color: #c9d1d9; margin-top: 10px;">
+            <li>Configure the web server to send the Permissions-Policy header.</li><li>Ensure the header value is configured securely.</li>
+                    </ul>
+                </details>
+            </div>
+            
+            <div class="vuln critical">
+                <h3><span class="badge badge-critical">CRITICAL</span> Server-Side Request Forgery (SSRF)</h3>
+                <p style="margin-bottom: 5px;"><strong>Technical Risk:</strong> SSRF via 'url' parameter</p>
+                <p style="font-family: monospace; color: #8b949e; background: #0d1117; padding: 5px; border-radius: 4px;">http://target.com?url=http://169.254.169.254/latest/meta-data/</p>
+                
+                <details>
+                    <summary>Business Impact</summary>
+                    <p style="color: #c9d1d9;">The server can be forced to make requests to internal resources. Risks include: stealing cloud IAM credentials from metadata endpoints, accessing internal admin panels, scanning internal network ports, and bypassing firewalls.</p>
+                </details>
+                
+                <details>
+                    <summary>Technical Evidence</summary>
+                    <pre>Parameter 'url'=http://169.254.169.254/latest/meta-data/ caused the server to reach an internal resource.</pre>
+                </details>
+            
+                <details open style="border-color: #3fb950;">
+                    <summary style="color: #3fb950;">Expert Remediation Guide</summary>
+                    <ul style="color: #c9d1d9; margin-top: 10px;">
+            <li>Validate all user-supplied URLs against a strict allow-list of domains.</li><li>Block outbound requests to private/loopback IPs (RFC 1918) at the firewall level.</li><li>Use IMDSv2 with session-oriented authentication on AWS instances.</li><li>Disable unnecessary server-side HTTP client redirects.</li><li>Implement an egress proxy that filters all outbound connections.</li>
+                    </ul>
+                </details>
+            </div>
+            
+            <div class="vuln high">
+                <h3><span class="badge badge-high">HIGH</span> Cross-Site Port Attack (XSPA)</h3>
+                <p style="margin-bottom: 5px;"><strong>Technical Risk:</strong> Internal SSH port 22 accessible via XSPA</p>
+                <p style="font-family: monospace; color: #8b949e; background: #0d1117; padding: 5px; border-radius: 4px;">http://target.com?url=http://127.0.0.1:22/</p>
+                
+                <details>
+                    <summary>Business Impact</summary>
+                    <p style="color: #c9d1d9;">The server can be used as a proxy to reach internal port 22 (SSH). This allows attackers to fingerprint and attack internal services, dump database contents, or access internal APIs not exposed to the internet.</p>
+                </details>
+                
+                <details>
+                    <summary>Technical Evidence</summary>
+                    <pre>Parameter 'url' → http://127.0.0.1:22/ responded with service indicators.</pre>
+                </details>
+            
+                <details open style="border-color: #3fb950;">
+                    <summary style="color: #3fb950;">Expert Remediation Guide</summary>
+                    <ul style="color: #c9d1d9; margin-top: 10px;">
+            <li>Block all server-side requests to internal/private IP ranges.</li><li>Implement network-level segmentation between web and database tiers.</li><li>Use an outbound proxy with strict allow-listing for web server outbound calls.</li><li>Require authentication on all internal services (never run unauthenticated Redis/MongoDB).</li><li>Monitor and alert on unexpected outbound connections from web servers.</li>
+                    </ul>
+                </details>
+            </div>
+            
+            <div class="vuln critical">
+                <h3><span class="badge badge-critical">CRITICAL</span> Broken Authentication (JWT alg=none bypass)</h3>
+                <p style="margin-bottom: 5px;"><strong>Technical Risk:</strong> JWT Signature Stripping</p>
+                <p style="font-family: monospace; color: #8b949e; background: #0d1117; padding: 5px; border-radius: 4px;">http://target.com</p>
+                
+                <details>
+                    <summary>Business Impact</summary>
+                    <p style="color: #c9d1d9;">An attacker can forge administrative tokens by setting the algorithm to 'none', completely bypassing authentication.</p>
+                </details>
+                
+                <details>
+                    <summary>Technical Evidence</summary>
+                    <pre>Original Algorithm: none. Stripped Token accepted by server.</pre>
+                </details>
+            
+                <details open style="border-color: #3fb950;">
+                    <summary style="color: #3fb950;">Expert Remediation Guide</summary>
+                    <ul style="color: #c9d1d9; margin-top: 10px;">
+            <li>Enforce strict algorithm verification on the backend (e.g., explicitly require 'HS256' or 'RS256').</li><li>Reject tokens containing 'none' as the algorithm.</li>
+                    </ul>
+                </details>
+            </div>
+            
+            <div class="vuln critical">
+                <h3><span class="badge badge-critical">CRITICAL</span> Broken Authentication (JWT alg=none bypass)</h3>
+                <p style="margin-bottom: 5px;"><strong>Technical Risk:</strong> JWT Signature Stripping</p>
+                <p style="font-family: monospace; color: #8b949e; background: #0d1117; padding: 5px; border-radius: 4px;">http://target.com</p>
+                
+                <details>
+                    <summary>Business Impact</summary>
+                    <p style="color: #c9d1d9;">An attacker can forge administrative tokens by setting the algorithm to 'none', completely bypassing authentication.</p>
+                </details>
+                
+                <details>
+                    <summary>Technical Evidence</summary>
+                    <pre>Original Algorithm: RS256. Stripped Token accepted by server.</pre>
+                </details>
+            
+                <details open style="border-color: #3fb950;">
+                    <summary style="color: #3fb950;">Expert Remediation Guide</summary>
+                    <ul style="color: #c9d1d9; margin-top: 10px;">
+            <li>Enforce strict algorithm verification on the backend (e.g., explicitly require 'HS256' or 'RS256').</li><li>Reject tokens containing 'none' as the algorithm.</li>
+                    </ul>
+                </details>
+            </div>
+            
+            <div class="vuln high">
+                <h3><span class="badge badge-high">HIGH</span> LDAP Injection</h3>
+                <p style="margin-bottom: 5px;"><strong>Technical Risk:</strong> LDAP Injection via 'user' parameter</p>
+                <p style="font-family: monospace; color: #8b949e; background: #0d1117; padding: 5px; border-radius: 4px;">http://target.com?user=*(|(objectClass=*))</p>
+                
+                <details>
+                    <summary>Business Impact</summary>
+                    <p style="color: #c9d1d9;">Attacker can bypass LDAP-based authentication (login as admin without password), extract all directory entries (usernames, emails, phone numbers), or modify LDAP schema if write permissions are available.</p>
+                </details>
+                
+                <details>
+                    <summary>Technical Evidence</summary>
+                    <pre>LDAP-related error/indicator detected with payload: '*(|(objectClass=*))' in 'user'</pre>
+                </details>
+            
+                <details open style="border-color: #3fb950;">
+                    <summary style="color: #3fb950;">Expert Remediation Guide</summary>
+                    <ul style="color: #c9d1d9; margin-top: 10px;">
+            <li>Use LDAP-specific input escaping for all user-supplied data (escape *, (, ), \, NUL).</li><li>Use parameterized LDAP queries (similar to prepared statements in SQL).</li><li>Apply a principle of least privilege to the LDAP service account.</li><li>Disable anonymous LDAP binds on the directory server.</li><li>Implement input validation to reject special LDAP metacharacters.</li>
+                    </ul>
+                </details>
+            </div>
+            
+            <div class="vuln medium">
+                <h3><span class="badge badge-medium">MEDIUM</span> Denial-of-Service (DoS) — No Rate Limiting</h3>
+                <p style="margin-bottom: 5px;"><strong>Technical Risk:</strong> Missing Rate Limiting Controls</p>
+                <p style="font-family: monospace; color: #8b949e; background: #0d1117; padding: 5px; border-radius: 4px;">http://target.com</p>
+                
+                <details>
+                    <summary>Business Impact</summary>
+                    <p style="color: #c9d1d9;">Without rate limiting, an attacker can flood the server with thousands of requests per second, consuming CPU/memory resources and making the service unavailable to legitimate users (Application-layer DoS / HTTP Flood attack).</p>
+                </details>
+                
+                <details>
+                    <summary>Technical Evidence</summary>
+                    <pre>No rate-limiting headers found (X-RateLimit-Limit, Retry-After, etc.). 5 consecutive rapid requests all returned HTTP 200.</pre>
+                </details>
+            
+                <details open style="border-color: #3fb950;">
+                    <summary style="color: #3fb950;">Expert Remediation Guide</summary>
+                    <ul style="color: #c9d1d9; margin-top: 10px;">
+            <li>Implement rate limiting at the web server or application layer (e.g., Nginx limit_req).</li><li>Use a CDN/WAF with built-in DDoS protection (Cloudflare, AWS Shield).</li><li>Add CAPTCHA challenges for repeated/automated requests.</li><li>Set connection limits per IP on your load balancer.</li><li>Return 429 Too Many Requests with a Retry-After header when limits are exceeded.</li>
+                    </ul>
+                </details>
+            </div>
+            
+            </div>
+            <footer style="text-align: center; margin-top: 40px; color: #8b949e; font-size: 0.8em;">
+                Generated by WebHunter Pro Framework &copy; 2023
+            </footer>
+        </body>
+        </html>
+        

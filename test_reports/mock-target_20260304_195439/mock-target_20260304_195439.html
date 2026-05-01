@@ -1,0 +1,130 @@
+
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <title>WebHunter Pro: http://mock-target.com</title>
+            <style>
+                body { font-family: 'Inter', system-ui, -apple-system, sans-serif; margin: 0; padding: 20px; background-color: #0d1117; color: #c9d1d9; }
+                h1, h2, h3 { color: #58a6ff; }
+                .container { max-width: 1000px; margin: 0 auto; background: #161b22; padding: 30px; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.5); border: 1px solid #30363d; }
+                .summary-box { display: flex; justify-content: space-around; margin-bottom: 30px; padding: 20px; background: #0d1117; border-radius: 10px; border: 1px solid #30363d; }
+                .stat { text-align: center; }
+                .stat-number { font-size: 28px; font-weight: 800; color: #f0f6fc; }
+                .vuln { border: 1px solid #30363d; padding: 20px; margin-bottom: 20px; border-radius: 8px; background: #0d1117; transition: transform 0.2s; }
+                .vuln:hover { transform: translateY(-2px); border-color: #58a6ff; }
+                .critical { border-left: 6px solid #f85149; }
+                .high { border-left: 6px solid #f0883e; }
+                .medium { border-left: 6px solid #d29922; }
+                .low { border-left: 6px solid #388bfd; }
+                .badge { padding: 4px 12px; border-radius: 20px; color: white; font-weight: bold; font-size: 13px; text-transform: uppercase; }
+                .badge-critical { background-color: #f85149; }
+                .badge-high { background-color: #f0883e; }
+                .badge-medium { background-color: #d29922; color: #0d1117; }
+                .badge-low { background-color: #388bfd; }
+                details { margin-top: 15px; background: #161b22; padding: 12px; border-radius: 6px; border: 1px solid #30363d; }
+                summary { cursor: pointer; font-weight: 600; color: #58a6ff; }
+                pre { background: #0d1117; padding: 15px; border-radius: 6px; border: 1px solid #30363d; color: #79c0ff; overflow-x: auto; }
+                .ai-box { background: #090c10; border: 1px solid #58a6ff; padding: 25px; border-radius: 10px; margin-bottom: 40px; border-left: 12px solid #58a6ff; position: relative; overflow: hidden; }
+                .ai-box::after { content: "AI INSIGHT"; position: absolute; top: 10px; right: -25px; background: #58a6ff; color: #0d1117; padding: 5px 40px; transform: rotate(45deg); font-weight: 900; font-size: 10px; }
+                .insight-item { margin-bottom: 25px; border-bottom: 1px solid #30363d; padding-bottom: 15px; }
+                .insight-title { font-size: 1.25em; font-weight: bold; color: #58a6ff; }
+                .insight-observation { margin: 10px 0; color: #8b949e; line-height: 1.6; font-style: italic; }
+                .insight-action { color: #3fb950; background: rgba(63, 185, 80, 0.1); padding: 10px 15px; border-radius: 6px; border: 1px solid rgba(63, 185, 80, 0.2); margin-top: 10px; display: block; }
+            </style>
+        </head>
+        <body>
+            <div class="container">
+                <h1 style="margin-top:0;">🛡️ WebHunter Pro Report</h1>
+                <p><strong>Target Audit:</strong> <span style="color: #79c0ff">http://mock-target.com</span></p>
+                <p><strong>Scan Date:</strong> 2026-03-04 | 19:54:39</p>
+                
+                <div class="summary-box">
+                    <div class="stat"><div class="stat-number">2</div><div style="color: #8b949e">Total Findings</div></div>
+                    <div class="stat"><div class="stat-number" style="color: #f85149">1</div><div style="color: #8b949e">Critical</div></div>
+                    <div class="stat"><div class="stat-number" style="color: #f0883e">0</div><div style="color: #8b949e">High</div></div>
+                    <div class="stat"><div class="stat-number" style="color: #d29922">0</div><div style="color: #8b949e">Medium</div></div>
+                    <div class="stat"><div style="color: #8b949e">Health Posture</div><div class="stat-number" style="color: #3fb950">Poor</div></div>
+                </div>
+
+                <div class="ai-box">
+                    <h2 style="margin-top:0;">🧠 AI Security Strategic Analysis</h2>
+                    <p style="color: #8b949e; margin-bottom: 25px;">Engine analysis complete. Below are strategic insights and complex attack scenarios found by the AI logic.</p>
+        
+                    <div class="insight-item">
+                        <div class="insight-title">Critical Data Breach Path</div>
+                        <div class="insight-observation">" SQL Injection found. An attacker can likely bypass authentication and dump the entire user database. "</div>
+                        <div class="insight-action"><strong>Strategic Recommendation:</strong> Immediate focus on database user permissions and input sanitization.</div>
+            
+                        <div style="margin-top: 15px;">
+                            <strong>Exploit Proof-of-Concept:</strong>
+                            <pre style="margin-top: 5px; border-left: 4px solid #f85149;">import requests
+url = 'http://mock-target.com?id=1\' OR 1=1--'
+print(requests.get(url).text)</pre>
+                        </div>
+                
+                    </div>
+            
+                    <div class="insight-item">
+                        <div class="insight-title">Chained Attack Scenario</div>
+                        <div class="insight-observation">" Server headers reveal specific versions that, combined with SQLi, allow for targeted version-specific exploit attempts. "</div>
+                        <div class="insight-action"><strong>Strategic Recommendation:</strong> Patch the web server immediately to hide version info and fix the SQLi.</div>
+            
+                    </div>
+            
+                </div>
+
+                <h2>🔍 Vulnerability Details</h2>
+        
+            <div class="vuln critical">
+                <h3><span class="badge badge-critical">CRITICAL</span> SQL Injection</h3>
+                <p style="margin-bottom: 5px;"><strong>Technical Risk:</strong> Error-Based SQLi</p>
+                <p style="font-family: monospace; color: #8b949e; background: #0d1117; padding: 5px; border-radius: 4px;">http://mock-target.com/index.php?id=1'</p>
+                
+                <details>
+                    <summary>Business Impact</summary>
+                    <p style="color: #c9d1d9;">Full database access.</p>
+                </details>
+                
+                <details>
+                    <summary>Technical Evidence</summary>
+                    <pre>MySQL Error 1064</pre>
+                </details>
+                
+                <details open style="border-color: #3fb950;">
+                    <summary style="color: #3fb950;">Expert Remediation Guide</summary>
+                    <ul style="color: #c9d1d9; margin-top: 10px;">
+            <li>Use prepared statements.</li>
+                    </ul>
+                </details>
+            </div>
+            
+            <div class="vuln low">
+                <h3><span class="badge badge-low">LOW</span> Security Header Missing</h3>
+                <p style="margin-bottom: 5px;"><strong>Technical Risk:</strong> X-Frame-Options Missing</p>
+                <p style="font-family: monospace; color: #8b949e; background: #0d1117; padding: 5px; border-radius: 4px;">http://mock-target.com/</p>
+                
+                <details>
+                    <summary>Business Impact</summary>
+                    <p style="color: #c9d1d9;">Clickjacking vulnerability.</p>
+                </details>
+                
+                <details>
+                    <summary>Technical Evidence</summary>
+                    <pre>Header not found</pre>
+                </details>
+                
+                <details open style="border-color: #3fb950;">
+                    <summary style="color: #3fb950;">Expert Remediation Guide</summary>
+                    <ul style="color: #c9d1d9; margin-top: 10px;">
+            <li>Add X-Frame-Options: DENY</li>
+                    </ul>
+                </details>
+            </div>
+            
+            </div>
+            <footer style="text-align: center; margin-top: 40px; color: #8b949e; font-size: 0.8em;">
+                Generated by WebHunter Pro Framework &copy; 2023
+            </footer>
+        </body>
+        </html>
+        

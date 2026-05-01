@@ -1,0 +1,1029 @@
+
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <title>WebHunter Pro: http://127.0.0.1:8081</title>
+            <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+            <script>mermaid.initialize({startOnLoad:true, theme: 'default'});</script>
+            <style>
+                body { font-family: 'Inter', system-ui, -apple-system, sans-serif; margin: 0; padding: 20px; background-color: #f6f8fa; color: #24292f; }
+                h1, h2, h3 { color: #0969da; }
+                .container { max-width: 1000px; margin: 0 auto; background: #ffffff; padding: 30px; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.1); border: 1px solid #d0d7de; }
+                .summary-box { display: flex; justify-content: space-around; margin-bottom: 30px; padding: 20px; background: #f6f8fa; border-radius: 10px; border: 1px solid #d0d7de; }
+                .stat { text-align: center; }
+                .stat-number { font-size: 28px; font-weight: 800; color: #24292f; }
+                .vuln { border: 1px solid #d0d7de; padding: 20px; margin-bottom: 20px; border-radius: 8px; background: #ffffff; transition: transform 0.2s; }
+                .vuln:hover { transform: translateY(-2px); border-color: #0969da; }
+                .critical { border-left: 6px solid #cf222e; }
+                .high { border-left: 6px solid #b05c0f; }
+                .medium { border-left: 6px solid #9a6700; }
+                .low { border-left: 6px solid #0969da; }
+                .badge { padding: 4px 12px; border-radius: 20px; color: white; font-weight: bold; font-size: 13px; text-transform: uppercase; }
+                .badge-critical { background-color: #cf222e; }
+                .badge-high { background-color: #b05c0f; }
+                .badge-medium { background-color: #9a6700; color: #ffffff; }
+                .badge-low { background-color: #0969da; }
+                details { margin-top: 15px; background: #f6f8fa; padding: 12px; border-radius: 6px; border: 1px solid #d0d7de; }
+                summary { cursor: pointer; font-weight: 600; color: #0969da; }
+                pre { background: #f6f8fa; padding: 15px; border-radius: 6px; border: 1px solid #d0d7de; color: #0969da; overflow-x: auto; }
+                .ai-box { background: #ffffff; border: 1px solid #0969da; padding: 25px; border-radius: 10px; margin-bottom: 40px; border-left: 12px solid #0969da; position: relative; overflow: hidden; box-shadow: 0 4px 12px rgba(9,105,218,0.1); }
+                .ai-box::after { content: "AI INSIGHT"; position: absolute; top: 10px; right: -25px; background: #0969da; color: #ffffff; padding: 5px 40px; transform: rotate(45deg); font-weight: 900; font-size: 10px; }
+                .attack-map { background: #ffffff; border: 1px solid #d0d7de; padding: 20px; border-radius: 10px; margin-bottom: 40px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+                .insight-item { margin-bottom: 25px; border-bottom: 1px solid #d0d7de; padding-bottom: 15px; }
+                .insight-title { font-size: 1.25em; font-weight: bold; color: #0969da; }
+                .insight-observation { margin: 10px 0; color: #57606a; line-height: 1.6; font-style: italic; }
+                .insight-action { color: #1a7f37; background: rgba(45, 164, 78, 0.1); padding: 10px 15px; border-radius: 6px; border: 1px solid rgba(45, 164, 78, 0.2); margin-top: 10px; display: block; }
+            </style>
+        </head>
+        <body>
+            <div class="container">
+                <h1 style="margin-top:0;">🛡️ WebHunter Pro Report</h1>
+                <p><strong>Target Audit:</strong> <span style="color: #79c0ff">http://127.0.0.1:8081</span></p>
+                <p><strong>Scan Date:</strong> 2026-04-29 | 22:56:46</p>
+                
+                <div class="summary-box">
+                    <div class="stat"><div class="stat-number">41</div><div style="color: #8b949e">Total Findings</div></div>
+                    <div class="stat"><div class="stat-number" style="color: #f85149">1</div><div style="color: #8b949e">Critical</div></div>
+                    <div class="stat"><div class="stat-number" style="color: #f0883e">1</div><div style="color: #8b949e">High</div></div>
+                    <div class="stat"><div class="stat-number" style="color: #d29922">15</div><div style="color: #8b949e">Medium</div></div>
+                    <div class="stat"><div style="color: #8b949e">Health Posture</div><div class="stat-number" style="color: #3fb950">Poor</div></div>
+                </div>
+        
+                <div class="attack-map">
+                    <h2 style="margin-top:0;">⚡ Calculated Attack Path</h2>
+                    <p style="color: #8b949e; margin-bottom: 20px;">The engine has identified the following potential kill-chain based on discovered vulnerabilities.</p>
+                    <div class="mermaid">
+graph TD
+    Attacker((Attacker)):::attacker
+    classDef attacker fill:#f85149,stroke:#fff,stroke-width:2px,color:#fff;
+    classDef step fill:#161b22,stroke:#58a6ff,stroke-width:2px,color:#c9d1d9;
+    classDef critical fill:#f85149,stroke:#fff,stroke-width:2px,color:#fff;
+    Attacker -->|Exploits Vector| V1["Broken Authentication (JWT alg=none bypass)"]:::step
+    V1 -->|Compromise| System("System Compromised"):::critical
+
+                    </div>
+                </div>
+            
+                <div class="ai-box">
+                    <h2 style="margin-top:0;">🧠 AI Security Strategic Analysis</h2>
+                    <p style="color: #8b949e; margin-bottom: 25px;">Engine analysis complete. Below are strategic insights and complex attack scenarios found by the AI logic.</p>
+        
+                </div>
+
+                <h2>🔍 Vulnerability Details</h2>
+        
+            <div class="vuln medium">
+                <h3><span class="badge badge-medium">MEDIUM</span> Information Disclosure</h3>
+                <p style="margin-bottom: 5px;"><strong>Technical Risk:</strong> Exposed Sensitive Directory (admin)</p>
+                <p style="font-family: monospace; color: #8b949e; background: #0d1117; padding: 5px; border-radius: 4px;">http://127.0.0.1:8081/admin</p>
+                
+                <details>
+                    <summary>Business Impact</summary>
+                    <p style="color: #c9d1d9;">An attacker can access administrative interfaces, configuration files, or backups, potentially compromising the system.</p>
+                </details>
+                
+                <details>
+                    <summary>Technical Evidence</summary>
+                    <pre>HTTP 200 OK found at sensitive path /admin</pre>
+                </details>
+            
+                <details open style="border-color: #3fb950;">
+                    <summary style="color: #3fb950;">Expert Remediation Guide</summary>
+                    <ul style="color: #c9d1d9; margin-top: 10px;">
+            <li>Restrict access to administrative and administrative directories using IP whitelisting or robust authentication.</li><li>Remove or block public access to backup files and configuration endpoints.</li>
+                    </ul>
+                </details>
+            </div>
+            
+            <div class="vuln medium">
+                <h3><span class="badge badge-medium">MEDIUM</span> Information Disclosure</h3>
+                <p style="margin-bottom: 5px;"><strong>Technical Risk:</strong> Exposed Sensitive Directory (admin.js)</p>
+                <p style="font-family: monospace; color: #8b949e; background: #0d1117; padding: 5px; border-radius: 4px;">http://127.0.0.1:8081/admin.js</p>
+                
+                <details>
+                    <summary>Business Impact</summary>
+                    <p style="color: #c9d1d9;">An attacker can access administrative interfaces, configuration files, or backups, potentially compromising the system.</p>
+                </details>
+                
+                <details>
+                    <summary>Technical Evidence</summary>
+                    <pre>HTTP 200 OK found at sensitive path /admin.js</pre>
+                </details>
+            
+                <details open style="border-color: #3fb950;">
+                    <summary style="color: #3fb950;">Expert Remediation Guide</summary>
+                    <ul style="color: #c9d1d9; margin-top: 10px;">
+            <li>Restrict access to administrative and administrative directories using IP whitelisting or robust authentication.</li><li>Remove or block public access to backup files and configuration endpoints.</li>
+                    </ul>
+                </details>
+            </div>
+            
+            <div class="vuln medium">
+                <h3><span class="badge badge-medium">MEDIUM</span> Information Disclosure</h3>
+                <p style="margin-bottom: 5px;"><strong>Technical Risk:</strong> Exposed Sensitive Directory (admin.txt)</p>
+                <p style="font-family: monospace; color: #8b949e; background: #0d1117; padding: 5px; border-radius: 4px;">http://127.0.0.1:8081/admin.txt</p>
+                
+                <details>
+                    <summary>Business Impact</summary>
+                    <p style="color: #c9d1d9;">An attacker can access administrative interfaces, configuration files, or backups, potentially compromising the system.</p>
+                </details>
+                
+                <details>
+                    <summary>Technical Evidence</summary>
+                    <pre>HTTP 200 OK found at sensitive path /admin.txt</pre>
+                </details>
+            
+                <details open style="border-color: #3fb950;">
+                    <summary style="color: #3fb950;">Expert Remediation Guide</summary>
+                    <ul style="color: #c9d1d9; margin-top: 10px;">
+            <li>Restrict access to administrative and administrative directories using IP whitelisting or robust authentication.</li><li>Remove or block public access to backup files and configuration endpoints.</li>
+                    </ul>
+                </details>
+            </div>
+            
+            <div class="vuln medium">
+                <h3><span class="badge badge-medium">MEDIUM</span> Information Disclosure</h3>
+                <p style="margin-bottom: 5px;"><strong>Technical Risk:</strong> Exposed Sensitive Directory (admin.json)</p>
+                <p style="font-family: monospace; color: #8b949e; background: #0d1117; padding: 5px; border-radius: 4px;">http://127.0.0.1:8081/admin.json</p>
+                
+                <details>
+                    <summary>Business Impact</summary>
+                    <p style="color: #c9d1d9;">An attacker can access administrative interfaces, configuration files, or backups, potentially compromising the system.</p>
+                </details>
+                
+                <details>
+                    <summary>Technical Evidence</summary>
+                    <pre>HTTP 200 OK found at sensitive path /admin.json</pre>
+                </details>
+            
+                <details open style="border-color: #3fb950;">
+                    <summary style="color: #3fb950;">Expert Remediation Guide</summary>
+                    <ul style="color: #c9d1d9; margin-top: 10px;">
+            <li>Restrict access to administrative and administrative directories using IP whitelisting or robust authentication.</li><li>Remove or block public access to backup files and configuration endpoints.</li>
+                    </ul>
+                </details>
+            </div>
+            
+            <div class="vuln medium">
+                <h3><span class="badge badge-medium">MEDIUM</span> Information Disclosure</h3>
+                <p style="margin-bottom: 5px;"><strong>Technical Risk:</strong> Exposed Sensitive Directory (admin.php)</p>
+                <p style="font-family: monospace; color: #8b949e; background: #0d1117; padding: 5px; border-radius: 4px;">http://127.0.0.1:8081/admin.php</p>
+                
+                <details>
+                    <summary>Business Impact</summary>
+                    <p style="color: #c9d1d9;">An attacker can access administrative interfaces, configuration files, or backups, potentially compromising the system.</p>
+                </details>
+                
+                <details>
+                    <summary>Technical Evidence</summary>
+                    <pre>HTTP 200 OK found at sensitive path /admin.php</pre>
+                </details>
+            
+                <details open style="border-color: #3fb950;">
+                    <summary style="color: #3fb950;">Expert Remediation Guide</summary>
+                    <ul style="color: #c9d1d9; margin-top: 10px;">
+            <li>Restrict access to administrative and administrative directories using IP whitelisting or robust authentication.</li><li>Remove or block public access to backup files and configuration endpoints.</li>
+                    </ul>
+                </details>
+            </div>
+            
+            <div class="vuln low">
+                <h3><span class="badge badge-low">LOW</span> Information Disclosure</h3>
+                <p style="margin-bottom: 5px;"><strong>Technical Risk:</strong> Exposed Sensitive Directory (login.html)</p>
+                <p style="font-family: monospace; color: #8b949e; background: #0d1117; padding: 5px; border-radius: 4px;">http://127.0.0.1:8081/login.html</p>
+                
+                <details>
+                    <summary>Business Impact</summary>
+                    <p style="color: #c9d1d9;">An attacker can access administrative interfaces, configuration files, or backups, potentially compromising the system.</p>
+                </details>
+                
+                <details>
+                    <summary>Technical Evidence</summary>
+                    <pre>HTTP 200 OK found at sensitive path /login.html</pre>
+                </details>
+            
+                <details open style="border-color: #3fb950;">
+                    <summary style="color: #3fb950;">Expert Remediation Guide</summary>
+                    <ul style="color: #c9d1d9; margin-top: 10px;">
+            <li>Restrict access to administrative and administrative directories using IP whitelisting or robust authentication.</li><li>Remove or block public access to backup files and configuration endpoints.</li>
+                    </ul>
+                </details>
+            </div>
+            
+            <div class="vuln low">
+                <h3><span class="badge badge-low">LOW</span> Information Disclosure</h3>
+                <p style="margin-bottom: 5px;"><strong>Technical Risk:</strong> Exposed Sensitive Directory (login.php)</p>
+                <p style="font-family: monospace; color: #8b949e; background: #0d1117; padding: 5px; border-radius: 4px;">http://127.0.0.1:8081/login.php</p>
+                
+                <details>
+                    <summary>Business Impact</summary>
+                    <p style="color: #c9d1d9;">An attacker can access administrative interfaces, configuration files, or backups, potentially compromising the system.</p>
+                </details>
+                
+                <details>
+                    <summary>Technical Evidence</summary>
+                    <pre>HTTP 200 OK found at sensitive path /login.php</pre>
+                </details>
+            
+                <details open style="border-color: #3fb950;">
+                    <summary style="color: #3fb950;">Expert Remediation Guide</summary>
+                    <ul style="color: #c9d1d9; margin-top: 10px;">
+            <li>Restrict access to administrative and administrative directories using IP whitelisting or robust authentication.</li><li>Remove or block public access to backup files and configuration endpoints.</li>
+                    </ul>
+                </details>
+            </div>
+            
+            <div class="vuln medium">
+                <h3><span class="badge badge-medium">MEDIUM</span> Information Disclosure</h3>
+                <p style="margin-bottom: 5px;"><strong>Technical Risk:</strong> Exposed Sensitive Directory (admin.html)</p>
+                <p style="font-family: monospace; color: #8b949e; background: #0d1117; padding: 5px; border-radius: 4px;">http://127.0.0.1:8081/admin.html</p>
+                
+                <details>
+                    <summary>Business Impact</summary>
+                    <p style="color: #c9d1d9;">An attacker can access administrative interfaces, configuration files, or backups, potentially compromising the system.</p>
+                </details>
+                
+                <details>
+                    <summary>Technical Evidence</summary>
+                    <pre>HTTP 200 OK found at sensitive path /admin.html</pre>
+                </details>
+            
+                <details open style="border-color: #3fb950;">
+                    <summary style="color: #3fb950;">Expert Remediation Guide</summary>
+                    <ul style="color: #c9d1d9; margin-top: 10px;">
+            <li>Restrict access to administrative and administrative directories using IP whitelisting or robust authentication.</li><li>Remove or block public access to backup files and configuration endpoints.</li>
+                    </ul>
+                </details>
+            </div>
+            
+            <div class="vuln low">
+                <h3><span class="badge badge-low">LOW</span> Information Disclosure</h3>
+                <p style="margin-bottom: 5px;"><strong>Technical Risk:</strong> Exposed Sensitive Directory (login.js)</p>
+                <p style="font-family: monospace; color: #8b949e; background: #0d1117; padding: 5px; border-radius: 4px;">http://127.0.0.1:8081/login.js</p>
+                
+                <details>
+                    <summary>Business Impact</summary>
+                    <p style="color: #c9d1d9;">An attacker can access administrative interfaces, configuration files, or backups, potentially compromising the system.</p>
+                </details>
+                
+                <details>
+                    <summary>Technical Evidence</summary>
+                    <pre>HTTP 200 OK found at sensitive path /login.js</pre>
+                </details>
+            
+                <details open style="border-color: #3fb950;">
+                    <summary style="color: #3fb950;">Expert Remediation Guide</summary>
+                    <ul style="color: #c9d1d9; margin-top: 10px;">
+            <li>Restrict access to administrative and administrative directories using IP whitelisting or robust authentication.</li><li>Remove or block public access to backup files and configuration endpoints.</li>
+                    </ul>
+                </details>
+            </div>
+            
+            <div class="vuln low">
+                <h3><span class="badge badge-low">LOW</span> Information Disclosure</h3>
+                <p style="margin-bottom: 5px;"><strong>Technical Risk:</strong> Exposed Sensitive Directory (dashboard.php)</p>
+                <p style="font-family: monospace; color: #8b949e; background: #0d1117; padding: 5px; border-radius: 4px;">http://127.0.0.1:8081/dashboard.php</p>
+                
+                <details>
+                    <summary>Business Impact</summary>
+                    <p style="color: #c9d1d9;">An attacker can access administrative interfaces, configuration files, or backups, potentially compromising the system.</p>
+                </details>
+                
+                <details>
+                    <summary>Technical Evidence</summary>
+                    <pre>HTTP 200 OK found at sensitive path /dashboard.php</pre>
+                </details>
+            
+                <details open style="border-color: #3fb950;">
+                    <summary style="color: #3fb950;">Expert Remediation Guide</summary>
+                    <ul style="color: #c9d1d9; margin-top: 10px;">
+            <li>Restrict access to administrative and administrative directories using IP whitelisting or robust authentication.</li><li>Remove or block public access to backup files and configuration endpoints.</li>
+                    </ul>
+                </details>
+            </div>
+            
+            <div class="vuln low">
+                <h3><span class="badge badge-low">LOW</span> Information Disclosure</h3>
+                <p style="margin-bottom: 5px;"><strong>Technical Risk:</strong> Exposed Sensitive Directory (dashboard.html)</p>
+                <p style="font-family: monospace; color: #8b949e; background: #0d1117; padding: 5px; border-radius: 4px;">http://127.0.0.1:8081/dashboard.html</p>
+                
+                <details>
+                    <summary>Business Impact</summary>
+                    <p style="color: #c9d1d9;">An attacker can access administrative interfaces, configuration files, or backups, potentially compromising the system.</p>
+                </details>
+                
+                <details>
+                    <summary>Technical Evidence</summary>
+                    <pre>HTTP 200 OK found at sensitive path /dashboard.html</pre>
+                </details>
+            
+                <details open style="border-color: #3fb950;">
+                    <summary style="color: #3fb950;">Expert Remediation Guide</summary>
+                    <ul style="color: #c9d1d9; margin-top: 10px;">
+            <li>Restrict access to administrative and administrative directories using IP whitelisting or robust authentication.</li><li>Remove or block public access to backup files and configuration endpoints.</li>
+                    </ul>
+                </details>
+            </div>
+            
+            <div class="vuln low">
+                <h3><span class="badge badge-low">LOW</span> Information Disclosure</h3>
+                <p style="margin-bottom: 5px;"><strong>Technical Risk:</strong> Exposed Sensitive Directory (login)</p>
+                <p style="font-family: monospace; color: #8b949e; background: #0d1117; padding: 5px; border-radius: 4px;">http://127.0.0.1:8081/login</p>
+                
+                <details>
+                    <summary>Business Impact</summary>
+                    <p style="color: #c9d1d9;">An attacker can access administrative interfaces, configuration files, or backups, potentially compromising the system.</p>
+                </details>
+                
+                <details>
+                    <summary>Technical Evidence</summary>
+                    <pre>HTTP 200 OK found at sensitive path /login</pre>
+                </details>
+            
+                <details open style="border-color: #3fb950;">
+                    <summary style="color: #3fb950;">Expert Remediation Guide</summary>
+                    <ul style="color: #c9d1d9; margin-top: 10px;">
+            <li>Restrict access to administrative and administrative directories using IP whitelisting or robust authentication.</li><li>Remove or block public access to backup files and configuration endpoints.</li>
+                    </ul>
+                </details>
+            </div>
+            
+            <div class="vuln low">
+                <h3><span class="badge badge-low">LOW</span> Information Disclosure</h3>
+                <p style="margin-bottom: 5px;"><strong>Technical Risk:</strong> Exposed Sensitive Directory (login.txt)</p>
+                <p style="font-family: monospace; color: #8b949e; background: #0d1117; padding: 5px; border-radius: 4px;">http://127.0.0.1:8081/login.txt</p>
+                
+                <details>
+                    <summary>Business Impact</summary>
+                    <p style="color: #c9d1d9;">An attacker can access administrative interfaces, configuration files, or backups, potentially compromising the system.</p>
+                </details>
+                
+                <details>
+                    <summary>Technical Evidence</summary>
+                    <pre>HTTP 200 OK found at sensitive path /login.txt</pre>
+                </details>
+            
+                <details open style="border-color: #3fb950;">
+                    <summary style="color: #3fb950;">Expert Remediation Guide</summary>
+                    <ul style="color: #c9d1d9; margin-top: 10px;">
+            <li>Restrict access to administrative and administrative directories using IP whitelisting or robust authentication.</li><li>Remove or block public access to backup files and configuration endpoints.</li>
+                    </ul>
+                </details>
+            </div>
+            
+            <div class="vuln low">
+                <h3><span class="badge badge-low">LOW</span> Information Disclosure</h3>
+                <p style="margin-bottom: 5px;"><strong>Technical Risk:</strong> Exposed Sensitive Directory (dashboard.js)</p>
+                <p style="font-family: monospace; color: #8b949e; background: #0d1117; padding: 5px; border-radius: 4px;">http://127.0.0.1:8081/dashboard.js</p>
+                
+                <details>
+                    <summary>Business Impact</summary>
+                    <p style="color: #c9d1d9;">An attacker can access administrative interfaces, configuration files, or backups, potentially compromising the system.</p>
+                </details>
+                
+                <details>
+                    <summary>Technical Evidence</summary>
+                    <pre>HTTP 200 OK found at sensitive path /dashboard.js</pre>
+                </details>
+            
+                <details open style="border-color: #3fb950;">
+                    <summary style="color: #3fb950;">Expert Remediation Guide</summary>
+                    <ul style="color: #c9d1d9; margin-top: 10px;">
+            <li>Restrict access to administrative and administrative directories using IP whitelisting or robust authentication.</li><li>Remove or block public access to backup files and configuration endpoints.</li>
+                    </ul>
+                </details>
+            </div>
+            
+            <div class="vuln low">
+                <h3><span class="badge badge-low">LOW</span> Information Disclosure</h3>
+                <p style="margin-bottom: 5px;"><strong>Technical Risk:</strong> Exposed Sensitive Directory (login.json)</p>
+                <p style="font-family: monospace; color: #8b949e; background: #0d1117; padding: 5px; border-radius: 4px;">http://127.0.0.1:8081/login.json</p>
+                
+                <details>
+                    <summary>Business Impact</summary>
+                    <p style="color: #c9d1d9;">An attacker can access administrative interfaces, configuration files, or backups, potentially compromising the system.</p>
+                </details>
+                
+                <details>
+                    <summary>Technical Evidence</summary>
+                    <pre>HTTP 200 OK found at sensitive path /login.json</pre>
+                </details>
+            
+                <details open style="border-color: #3fb950;">
+                    <summary style="color: #3fb950;">Expert Remediation Guide</summary>
+                    <ul style="color: #c9d1d9; margin-top: 10px;">
+            <li>Restrict access to administrative and administrative directories using IP whitelisting or robust authentication.</li><li>Remove or block public access to backup files and configuration endpoints.</li>
+                    </ul>
+                </details>
+            </div>
+            
+            <div class="vuln low">
+                <h3><span class="badge badge-low">LOW</span> Information Disclosure</h3>
+                <p style="margin-bottom: 5px;"><strong>Technical Risk:</strong> Exposed Sensitive Directory (dashboard.json)</p>
+                <p style="font-family: monospace; color: #8b949e; background: #0d1117; padding: 5px; border-radius: 4px;">http://127.0.0.1:8081/dashboard.json</p>
+                
+                <details>
+                    <summary>Business Impact</summary>
+                    <p style="color: #c9d1d9;">An attacker can access administrative interfaces, configuration files, or backups, potentially compromising the system.</p>
+                </details>
+                
+                <details>
+                    <summary>Technical Evidence</summary>
+                    <pre>HTTP 200 OK found at sensitive path /dashboard.json</pre>
+                </details>
+            
+                <details open style="border-color: #3fb950;">
+                    <summary style="color: #3fb950;">Expert Remediation Guide</summary>
+                    <ul style="color: #c9d1d9; margin-top: 10px;">
+            <li>Restrict access to administrative and administrative directories using IP whitelisting or robust authentication.</li><li>Remove or block public access to backup files and configuration endpoints.</li>
+                    </ul>
+                </details>
+            </div>
+            
+            <div class="vuln low">
+                <h3><span class="badge badge-low">LOW</span> Information Disclosure</h3>
+                <p style="margin-bottom: 5px;"><strong>Technical Risk:</strong> Exposed Sensitive Directory (dashboard)</p>
+                <p style="font-family: monospace; color: #8b949e; background: #0d1117; padding: 5px; border-radius: 4px;">http://127.0.0.1:8081/dashboard</p>
+                
+                <details>
+                    <summary>Business Impact</summary>
+                    <p style="color: #c9d1d9;">An attacker can access administrative interfaces, configuration files, or backups, potentially compromising the system.</p>
+                </details>
+                
+                <details>
+                    <summary>Technical Evidence</summary>
+                    <pre>HTTP 200 OK found at sensitive path /dashboard</pre>
+                </details>
+            
+                <details open style="border-color: #3fb950;">
+                    <summary style="color: #3fb950;">Expert Remediation Guide</summary>
+                    <ul style="color: #c9d1d9; margin-top: 10px;">
+            <li>Restrict access to administrative and administrative directories using IP whitelisting or robust authentication.</li><li>Remove or block public access to backup files and configuration endpoints.</li>
+                    </ul>
+                </details>
+            </div>
+            
+            <div class="vuln low">
+                <h3><span class="badge badge-low">LOW</span> Information Disclosure</h3>
+                <p style="margin-bottom: 5px;"><strong>Technical Risk:</strong> Exposed Sensitive Directory (dashboard.txt)</p>
+                <p style="font-family: monospace; color: #8b949e; background: #0d1117; padding: 5px; border-radius: 4px;">http://127.0.0.1:8081/dashboard.txt</p>
+                
+                <details>
+                    <summary>Business Impact</summary>
+                    <p style="color: #c9d1d9;">An attacker can access administrative interfaces, configuration files, or backups, potentially compromising the system.</p>
+                </details>
+                
+                <details>
+                    <summary>Technical Evidence</summary>
+                    <pre>HTTP 200 OK found at sensitive path /dashboard.txt</pre>
+                </details>
+            
+                <details open style="border-color: #3fb950;">
+                    <summary style="color: #3fb950;">Expert Remediation Guide</summary>
+                    <ul style="color: #c9d1d9; margin-top: 10px;">
+            <li>Restrict access to administrative and administrative directories using IP whitelisting or robust authentication.</li><li>Remove or block public access to backup files and configuration endpoints.</li>
+                    </ul>
+                </details>
+            </div>
+            
+            <div class="vuln low">
+                <h3><span class="badge badge-low">LOW</span> Information Disclosure</h3>
+                <p style="margin-bottom: 5px;"><strong>Technical Risk:</strong> Exposed Sensitive Directory (config)</p>
+                <p style="font-family: monospace; color: #8b949e; background: #0d1117; padding: 5px; border-radius: 4px;">http://127.0.0.1:8081/config</p>
+                
+                <details>
+                    <summary>Business Impact</summary>
+                    <p style="color: #c9d1d9;">An attacker can access administrative interfaces, configuration files, or backups, potentially compromising the system.</p>
+                </details>
+                
+                <details>
+                    <summary>Technical Evidence</summary>
+                    <pre>HTTP 200 OK found at sensitive path /config</pre>
+                </details>
+            
+                <details open style="border-color: #3fb950;">
+                    <summary style="color: #3fb950;">Expert Remediation Guide</summary>
+                    <ul style="color: #c9d1d9; margin-top: 10px;">
+            <li>Restrict access to administrative and administrative directories using IP whitelisting or robust authentication.</li><li>Remove or block public access to backup files and configuration endpoints.</li>
+                    </ul>
+                </details>
+            </div>
+            
+            <div class="vuln low">
+                <h3><span class="badge badge-low">LOW</span> Information Disclosure</h3>
+                <p style="margin-bottom: 5px;"><strong>Technical Risk:</strong> Exposed Sensitive Directory (config.php)</p>
+                <p style="font-family: monospace; color: #8b949e; background: #0d1117; padding: 5px; border-radius: 4px;">http://127.0.0.1:8081/config.php</p>
+                
+                <details>
+                    <summary>Business Impact</summary>
+                    <p style="color: #c9d1d9;">An attacker can access administrative interfaces, configuration files, or backups, potentially compromising the system.</p>
+                </details>
+                
+                <details>
+                    <summary>Technical Evidence</summary>
+                    <pre>HTTP 200 OK found at sensitive path /config.php</pre>
+                </details>
+            
+                <details open style="border-color: #3fb950;">
+                    <summary style="color: #3fb950;">Expert Remediation Guide</summary>
+                    <ul style="color: #c9d1d9; margin-top: 10px;">
+            <li>Restrict access to administrative and administrative directories using IP whitelisting or robust authentication.</li><li>Remove or block public access to backup files and configuration endpoints.</li>
+                    </ul>
+                </details>
+            </div>
+            
+            <div class="vuln low">
+                <h3><span class="badge badge-low">LOW</span> Information Disclosure</h3>
+                <p style="margin-bottom: 5px;"><strong>Technical Risk:</strong> Exposed Sensitive Directory (config.js)</p>
+                <p style="font-family: monospace; color: #8b949e; background: #0d1117; padding: 5px; border-radius: 4px;">http://127.0.0.1:8081/config.js</p>
+                
+                <details>
+                    <summary>Business Impact</summary>
+                    <p style="color: #c9d1d9;">An attacker can access administrative interfaces, configuration files, or backups, potentially compromising the system.</p>
+                </details>
+                
+                <details>
+                    <summary>Technical Evidence</summary>
+                    <pre>HTTP 200 OK found at sensitive path /config.js</pre>
+                </details>
+            
+                <details open style="border-color: #3fb950;">
+                    <summary style="color: #3fb950;">Expert Remediation Guide</summary>
+                    <ul style="color: #c9d1d9; margin-top: 10px;">
+            <li>Restrict access to administrative and administrative directories using IP whitelisting or robust authentication.</li><li>Remove or block public access to backup files and configuration endpoints.</li>
+                    </ul>
+                </details>
+            </div>
+            
+            <div class="vuln low">
+                <h3><span class="badge badge-low">LOW</span> Information Disclosure</h3>
+                <p style="margin-bottom: 5px;"><strong>Technical Risk:</strong> Exposed Sensitive Directory (config.txt)</p>
+                <p style="font-family: monospace; color: #8b949e; background: #0d1117; padding: 5px; border-radius: 4px;">http://127.0.0.1:8081/config.txt</p>
+                
+                <details>
+                    <summary>Business Impact</summary>
+                    <p style="color: #c9d1d9;">An attacker can access administrative interfaces, configuration files, or backups, potentially compromising the system.</p>
+                </details>
+                
+                <details>
+                    <summary>Technical Evidence</summary>
+                    <pre>HTTP 200 OK found at sensitive path /config.txt</pre>
+                </details>
+            
+                <details open style="border-color: #3fb950;">
+                    <summary style="color: #3fb950;">Expert Remediation Guide</summary>
+                    <ul style="color: #c9d1d9; margin-top: 10px;">
+            <li>Restrict access to administrative and administrative directories using IP whitelisting or robust authentication.</li><li>Remove or block public access to backup files and configuration endpoints.</li>
+                    </ul>
+                </details>
+            </div>
+            
+            <div class="vuln low">
+                <h3><span class="badge badge-low">LOW</span> Information Disclosure</h3>
+                <p style="margin-bottom: 5px;"><strong>Technical Risk:</strong> Exposed Sensitive Directory (config.json)</p>
+                <p style="font-family: monospace; color: #8b949e; background: #0d1117; padding: 5px; border-radius: 4px;">http://127.0.0.1:8081/config.json</p>
+                
+                <details>
+                    <summary>Business Impact</summary>
+                    <p style="color: #c9d1d9;">An attacker can access administrative interfaces, configuration files, or backups, potentially compromising the system.</p>
+                </details>
+                
+                <details>
+                    <summary>Technical Evidence</summary>
+                    <pre>HTTP 200 OK found at sensitive path /config.json</pre>
+                </details>
+            
+                <details open style="border-color: #3fb950;">
+                    <summary style="color: #3fb950;">Expert Remediation Guide</summary>
+                    <ul style="color: #c9d1d9; margin-top: 10px;">
+            <li>Restrict access to administrative and administrative directories using IP whitelisting or robust authentication.</li><li>Remove or block public access to backup files and configuration endpoints.</li>
+                    </ul>
+                </details>
+            </div>
+            
+            <div class="vuln medium">
+                <h3><span class="badge badge-medium">MEDIUM</span> Information Disclosure</h3>
+                <p style="margin-bottom: 5px;"><strong>Technical Risk:</strong> Exposed Sensitive Directory (backup.html)</p>
+                <p style="font-family: monospace; color: #8b949e; background: #0d1117; padding: 5px; border-radius: 4px;">http://127.0.0.1:8081/backup.html</p>
+                
+                <details>
+                    <summary>Business Impact</summary>
+                    <p style="color: #c9d1d9;">An attacker can access administrative interfaces, configuration files, or backups, potentially compromising the system.</p>
+                </details>
+                
+                <details>
+                    <summary>Technical Evidence</summary>
+                    <pre>HTTP 200 OK found at sensitive path /backup.html</pre>
+                </details>
+            
+                <details open style="border-color: #3fb950;">
+                    <summary style="color: #3fb950;">Expert Remediation Guide</summary>
+                    <ul style="color: #c9d1d9; margin-top: 10px;">
+            <li>Restrict access to administrative and administrative directories using IP whitelisting or robust authentication.</li><li>Remove or block public access to backup files and configuration endpoints.</li>
+                    </ul>
+                </details>
+            </div>
+            
+            <div class="vuln low">
+                <h3><span class="badge badge-low">LOW</span> Information Disclosure</h3>
+                <p style="margin-bottom: 5px;"><strong>Technical Risk:</strong> Exposed Sensitive Directory (config.html)</p>
+                <p style="font-family: monospace; color: #8b949e; background: #0d1117; padding: 5px; border-radius: 4px;">http://127.0.0.1:8081/config.html</p>
+                
+                <details>
+                    <summary>Business Impact</summary>
+                    <p style="color: #c9d1d9;">An attacker can access administrative interfaces, configuration files, or backups, potentially compromising the system.</p>
+                </details>
+                
+                <details>
+                    <summary>Technical Evidence</summary>
+                    <pre>HTTP 200 OK found at sensitive path /config.html</pre>
+                </details>
+            
+                <details open style="border-color: #3fb950;">
+                    <summary style="color: #3fb950;">Expert Remediation Guide</summary>
+                    <ul style="color: #c9d1d9; margin-top: 10px;">
+            <li>Restrict access to administrative and administrative directories using IP whitelisting or robust authentication.</li><li>Remove or block public access to backup files and configuration endpoints.</li>
+                    </ul>
+                </details>
+            </div>
+            
+            <div class="vuln medium">
+                <h3><span class="badge badge-medium">MEDIUM</span> Information Disclosure</h3>
+                <p style="margin-bottom: 5px;"><strong>Technical Risk:</strong> Exposed Sensitive Directory (backup)</p>
+                <p style="font-family: monospace; color: #8b949e; background: #0d1117; padding: 5px; border-radius: 4px;">http://127.0.0.1:8081/backup</p>
+                
+                <details>
+                    <summary>Business Impact</summary>
+                    <p style="color: #c9d1d9;">An attacker can access administrative interfaces, configuration files, or backups, potentially compromising the system.</p>
+                </details>
+                
+                <details>
+                    <summary>Technical Evidence</summary>
+                    <pre>HTTP 200 OK found at sensitive path /backup</pre>
+                </details>
+            
+                <details open style="border-color: #3fb950;">
+                    <summary style="color: #3fb950;">Expert Remediation Guide</summary>
+                    <ul style="color: #c9d1d9; margin-top: 10px;">
+            <li>Restrict access to administrative and administrative directories using IP whitelisting or robust authentication.</li><li>Remove or block public access to backup files and configuration endpoints.</li>
+                    </ul>
+                </details>
+            </div>
+            
+            <div class="vuln medium">
+                <h3><span class="badge badge-medium">MEDIUM</span> Information Disclosure</h3>
+                <p style="margin-bottom: 5px;"><strong>Technical Risk:</strong> Exposed Sensitive Directory (backup.json)</p>
+                <p style="font-family: monospace; color: #8b949e; background: #0d1117; padding: 5px; border-radius: 4px;">http://127.0.0.1:8081/backup.json</p>
+                
+                <details>
+                    <summary>Business Impact</summary>
+                    <p style="color: #c9d1d9;">An attacker can access administrative interfaces, configuration files, or backups, potentially compromising the system.</p>
+                </details>
+                
+                <details>
+                    <summary>Technical Evidence</summary>
+                    <pre>HTTP 200 OK found at sensitive path /backup.json</pre>
+                </details>
+            
+                <details open style="border-color: #3fb950;">
+                    <summary style="color: #3fb950;">Expert Remediation Guide</summary>
+                    <ul style="color: #c9d1d9; margin-top: 10px;">
+            <li>Restrict access to administrative and administrative directories using IP whitelisting or robust authentication.</li><li>Remove or block public access to backup files and configuration endpoints.</li>
+                    </ul>
+                </details>
+            </div>
+            
+            <div class="vuln medium">
+                <h3><span class="badge badge-medium">MEDIUM</span> Information Disclosure</h3>
+                <p style="margin-bottom: 5px;"><strong>Technical Risk:</strong> Exposed Sensitive Directory (backup.php)</p>
+                <p style="font-family: monospace; color: #8b949e; background: #0d1117; padding: 5px; border-radius: 4px;">http://127.0.0.1:8081/backup.php</p>
+                
+                <details>
+                    <summary>Business Impact</summary>
+                    <p style="color: #c9d1d9;">An attacker can access administrative interfaces, configuration files, or backups, potentially compromising the system.</p>
+                </details>
+                
+                <details>
+                    <summary>Technical Evidence</summary>
+                    <pre>HTTP 200 OK found at sensitive path /backup.php</pre>
+                </details>
+            
+                <details open style="border-color: #3fb950;">
+                    <summary style="color: #3fb950;">Expert Remediation Guide</summary>
+                    <ul style="color: #c9d1d9; margin-top: 10px;">
+            <li>Restrict access to administrative and administrative directories using IP whitelisting or robust authentication.</li><li>Remove or block public access to backup files and configuration endpoints.</li>
+                    </ul>
+                </details>
+            </div>
+            
+            <div class="vuln medium">
+                <h3><span class="badge badge-medium">MEDIUM</span> Information Disclosure</h3>
+                <p style="margin-bottom: 5px;"><strong>Technical Risk:</strong> Exposed Sensitive Directory (backup.txt)</p>
+                <p style="font-family: monospace; color: #8b949e; background: #0d1117; padding: 5px; border-radius: 4px;">http://127.0.0.1:8081/backup.txt</p>
+                
+                <details>
+                    <summary>Business Impact</summary>
+                    <p style="color: #c9d1d9;">An attacker can access administrative interfaces, configuration files, or backups, potentially compromising the system.</p>
+                </details>
+                
+                <details>
+                    <summary>Technical Evidence</summary>
+                    <pre>HTTP 200 OK found at sensitive path /backup.txt</pre>
+                </details>
+            
+                <details open style="border-color: #3fb950;">
+                    <summary style="color: #3fb950;">Expert Remediation Guide</summary>
+                    <ul style="color: #c9d1d9; margin-top: 10px;">
+            <li>Restrict access to administrative and administrative directories using IP whitelisting or robust authentication.</li><li>Remove or block public access to backup files and configuration endpoints.</li>
+                    </ul>
+                </details>
+            </div>
+            
+            <div class="vuln medium">
+                <h3><span class="badge badge-medium">MEDIUM</span> Information Disclosure</h3>
+                <p style="margin-bottom: 5px;"><strong>Technical Risk:</strong> Exposed Sensitive Directory (backup.js)</p>
+                <p style="font-family: monospace; color: #8b949e; background: #0d1117; padding: 5px; border-radius: 4px;">http://127.0.0.1:8081/backup.js</p>
+                
+                <details>
+                    <summary>Business Impact</summary>
+                    <p style="color: #c9d1d9;">An attacker can access administrative interfaces, configuration files, or backups, potentially compromising the system.</p>
+                </details>
+                
+                <details>
+                    <summary>Technical Evidence</summary>
+                    <pre>HTTP 200 OK found at sensitive path /backup.js</pre>
+                </details>
+            
+                <details open style="border-color: #3fb950;">
+                    <summary style="color: #3fb950;">Expert Remediation Guide</summary>
+                    <ul style="color: #c9d1d9; margin-top: 10px;">
+            <li>Restrict access to administrative and administrative directories using IP whitelisting or robust authentication.</li><li>Remove or block public access to backup files and configuration endpoints.</li>
+                    </ul>
+                </details>
+            </div>
+            
+            <div class="vuln critical">
+                <h3><span class="badge badge-critical">CRITICAL</span> Broken Authentication (JWT alg=none bypass)</h3>
+                <p style="margin-bottom: 5px;"><strong>Technical Risk:</strong> JWT Signature Stripping</p>
+                <p style="font-family: monospace; color: #8b949e; background: #0d1117; padding: 5px; border-radius: 4px;">http://127.0.0.1:8081</p>
+                
+                <details>
+                    <summary>Business Impact</summary>
+                    <p style="color: #c9d1d9;">An attacker can forge administrative tokens by setting the algorithm to 'none', completely bypassing authentication.</p>
+                </details>
+                
+                <details>
+                    <summary>Technical Evidence</summary>
+                    <pre>Original Algorithm: HS256. Stripped Token accepted by server.</pre>
+                </details>
+            
+                <details open style="border-color: #3fb950;">
+                    <summary style="color: #3fb950;">Expert Remediation Guide</summary>
+                    <ul style="color: #c9d1d9; margin-top: 10px;">
+            <li>Enforce strict algorithm verification on the backend (e.g., explicitly require 'HS256' or 'RS256').</li><li>Reject tokens containing 'none' as the algorithm.</li>
+                    </ul>
+                </details>
+            </div>
+            
+            <div class="vuln medium">
+                <h3><span class="badge badge-medium">MEDIUM</span> Cookie/Session Poisoning</h3>
+                <p style="margin-bottom: 5px;"><strong>Technical Risk:</strong> Insecure Cookie: 'session'</p>
+                <p style="font-family: monospace; color: #8b949e; background: #0d1117; padding: 5px; border-radius: 4px;">http://127.0.0.1:8081</p>
+                
+                <details>
+                    <summary>Business Impact</summary>
+                    <p style="color: #c9d1d9;">Missing cookie security flags allow attackers to: steal session tokens via XSS (no HttpOnly), intercept cookies over HTTP (no Secure), or forge cross-site requests (no SameSite).</p>
+                </details>
+                
+                <details>
+                    <summary>Technical Evidence</summary>
+                    <pre>Cookie header: session=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjoiYWRtaW4ifQ.O_m6Xh1tK040D_aPj1b8CWee4H_M21WlEv9i5h7qK6Y
+
+Issues found:
+• Missing 'HttpOnly' flag — cookie accessible via JavaScript (XSS risk)
+• Missing 'Secure' flag — cookie sent over HTTP (MITM risk)
+• Missing 'SameSite' attribute — vulnerable to CSRF attacks</pre>
+                </details>
+            
+                <details open style="border-color: #3fb950;">
+                    <summary style="color: #3fb950;">Expert Remediation Guide</summary>
+                    <ul style="color: #c9d1d9; margin-top: 10px;">
+            <li>Set 'session' cookie with: HttpOnly; Secure; SameSite=Strict</li><li>Use short session expiry times (15-30 minutes for sensitive actions).</li><li>Regenerate session IDs after authentication (prevents session fixation).</li><li>Use cryptographically random, long (≥128 bit) session token values.</li><li>Never expose session cookies to JavaScript unless absolutely necessary.</li>
+                    </ul>
+                </details>
+            </div>
+            
+            <div class="vuln medium">
+                <h3><span class="badge badge-medium">MEDIUM</span> Clickjacking Attack</h3>
+                <p style="margin-bottom: 5px;"><strong>Technical Risk:</strong> Missing X-Frame-Options / CSP frame-ancestors</p>
+                <p style="font-family: monospace; color: #8b949e; background: #0d1117; padding: 5px; border-radius: 4px;">http://127.0.0.1:8081</p>
+                
+                <details>
+                    <summary>Business Impact</summary>
+                    <p style="color: #c9d1d9;">Attacker can embed the target page in a transparent iframe over a fake button. Victims click the real site's buttons (e.g., confirm, submit, delete account) without realizing it — enabling unauthorized actions.</p>
+                </details>
+                
+                <details>
+                    <summary>Technical Evidence</summary>
+                    <pre>X-Frame-Options: 'Missing' | CSP frame-ancestors: Not set</pre>
+                </details>
+            
+                <details open style="border-color: #3fb950;">
+                    <summary style="color: #3fb950;">Expert Remediation Guide</summary>
+                    <ul style="color: #c9d1d9; margin-top: 10px;">
+            <li>Set 'X-Frame-Options: DENY' or 'SAMEORIGIN' on the web server.</li><li>Add 'frame-ancestors none' or 'frame-ancestors self' to Content-Security-Policy.</li><li>Use frame-busting JavaScript as an additional layer of defense.</li><li>Regularly audit HTTP response headers using security scanning tools.</li>
+                    </ul>
+                </details>
+            </div>
+            
+            <div class="vuln low">
+                <h3><span class="badge badge-low">LOW</span> Missing Security Header</h3>
+                <p style="margin-bottom: 5px;"><strong>Technical Risk:</strong> Missing Security Header: Content-Security-Policy</p>
+                <p style="font-family: monospace; color: #8b949e; background: #0d1117; padding: 5px; border-radius: 4px;">http://127.0.0.1:8081</p>
+                
+                <details>
+                    <summary>Business Impact</summary>
+                    <p style="color: #c9d1d9;">Increases attack surface for XSS, Clickjacking, or other client-side attacks.</p>
+                </details>
+                
+                <details>
+                    <summary>Technical Evidence</summary>
+                    <pre>Header not found in response</pre>
+                </details>
+            
+                <details open style="border-color: #3fb950;">
+                    <summary style="color: #3fb950;">Expert Remediation Guide</summary>
+                    <ul style="color: #c9d1d9; margin-top: 10px;">
+            <li>Configure the web server to send the Content-Security-Policy header.</li><li>Ensure the header value is configured securely.</li>
+                    </ul>
+                </details>
+            </div>
+            
+            <div class="vuln low">
+                <h3><span class="badge badge-low">LOW</span> Missing Security Header</h3>
+                <p style="margin-bottom: 5px;"><strong>Technical Risk:</strong> Missing Security Header: X-Frame-Options</p>
+                <p style="font-family: monospace; color: #8b949e; background: #0d1117; padding: 5px; border-radius: 4px;">http://127.0.0.1:8081</p>
+                
+                <details>
+                    <summary>Business Impact</summary>
+                    <p style="color: #c9d1d9;">Increases attack surface for XSS, Clickjacking, or other client-side attacks.</p>
+                </details>
+                
+                <details>
+                    <summary>Technical Evidence</summary>
+                    <pre>Header not found in response</pre>
+                </details>
+            
+                <details open style="border-color: #3fb950;">
+                    <summary style="color: #3fb950;">Expert Remediation Guide</summary>
+                    <ul style="color: #c9d1d9; margin-top: 10px;">
+            <li>Configure the web server to send the X-Frame-Options header.</li><li>Ensure the header value is configured securely.</li>
+                    </ul>
+                </details>
+            </div>
+            
+            <div class="vuln low">
+                <h3><span class="badge badge-low">LOW</span> Missing Security Header</h3>
+                <p style="margin-bottom: 5px;"><strong>Technical Risk:</strong> Missing Security Header: X-Content-Type-Options</p>
+                <p style="font-family: monospace; color: #8b949e; background: #0d1117; padding: 5px; border-radius: 4px;">http://127.0.0.1:8081</p>
+                
+                <details>
+                    <summary>Business Impact</summary>
+                    <p style="color: #c9d1d9;">Increases attack surface for XSS, Clickjacking, or other client-side attacks.</p>
+                </details>
+                
+                <details>
+                    <summary>Technical Evidence</summary>
+                    <pre>Header not found in response</pre>
+                </details>
+            
+                <details open style="border-color: #3fb950;">
+                    <summary style="color: #3fb950;">Expert Remediation Guide</summary>
+                    <ul style="color: #c9d1d9; margin-top: 10px;">
+            <li>Configure the web server to send the X-Content-Type-Options header.</li><li>Ensure the header value is configured securely.</li>
+                    </ul>
+                </details>
+            </div>
+            
+            <div class="vuln low">
+                <h3><span class="badge badge-low">LOW</span> Missing Security Header</h3>
+                <p style="margin-bottom: 5px;"><strong>Technical Risk:</strong> Missing Security Header: Strict-Transport-Security</p>
+                <p style="font-family: monospace; color: #8b949e; background: #0d1117; padding: 5px; border-radius: 4px;">http://127.0.0.1:8081</p>
+                
+                <details>
+                    <summary>Business Impact</summary>
+                    <p style="color: #c9d1d9;">Increases attack surface for XSS, Clickjacking, or other client-side attacks.</p>
+                </details>
+                
+                <details>
+                    <summary>Technical Evidence</summary>
+                    <pre>Header not found in response</pre>
+                </details>
+            
+                <details open style="border-color: #3fb950;">
+                    <summary style="color: #3fb950;">Expert Remediation Guide</summary>
+                    <ul style="color: #c9d1d9; margin-top: 10px;">
+            <li>Configure the web server to send the Strict-Transport-Security header.</li><li>Ensure the header value is configured securely.</li>
+                    </ul>
+                </details>
+            </div>
+            
+            <div class="vuln low">
+                <h3><span class="badge badge-low">LOW</span> Missing Security Header</h3>
+                <p style="margin-bottom: 5px;"><strong>Technical Risk:</strong> Missing Security Header: Referrer-Policy</p>
+                <p style="font-family: monospace; color: #8b949e; background: #0d1117; padding: 5px; border-radius: 4px;">http://127.0.0.1:8081</p>
+                
+                <details>
+                    <summary>Business Impact</summary>
+                    <p style="color: #c9d1d9;">Increases attack surface for XSS, Clickjacking, or other client-side attacks.</p>
+                </details>
+                
+                <details>
+                    <summary>Technical Evidence</summary>
+                    <pre>Header not found in response</pre>
+                </details>
+            
+                <details open style="border-color: #3fb950;">
+                    <summary style="color: #3fb950;">Expert Remediation Guide</summary>
+                    <ul style="color: #c9d1d9; margin-top: 10px;">
+            <li>Configure the web server to send the Referrer-Policy header.</li><li>Ensure the header value is configured securely.</li>
+                    </ul>
+                </details>
+            </div>
+            
+            <div class="vuln low">
+                <h3><span class="badge badge-low">LOW</span> Missing Security Header</h3>
+                <p style="margin-bottom: 5px;"><strong>Technical Risk:</strong> Missing Security Header: Permissions-Policy</p>
+                <p style="font-family: monospace; color: #8b949e; background: #0d1117; padding: 5px; border-radius: 4px;">http://127.0.0.1:8081</p>
+                
+                <details>
+                    <summary>Business Impact</summary>
+                    <p style="color: #c9d1d9;">Increases attack surface for XSS, Clickjacking, or other client-side attacks.</p>
+                </details>
+                
+                <details>
+                    <summary>Technical Evidence</summary>
+                    <pre>Header not found in response</pre>
+                </details>
+            
+                <details open style="border-color: #3fb950;">
+                    <summary style="color: #3fb950;">Expert Remediation Guide</summary>
+                    <ul style="color: #c9d1d9; margin-top: 10px;">
+            <li>Configure the web server to send the Permissions-Policy header.</li><li>Ensure the header value is configured securely.</li>
+                    </ul>
+                </details>
+            </div>
+            
+            <div class="vuln high">
+                <h3><span class="badge badge-high">HIGH</span> Cross-Site Port Attack (XSPA)</h3>
+                <p style="margin-bottom: 5px;"><strong>Technical Risk:</strong> Internal SSH port 22 accessible via XSPA</p>
+                <p style="font-family: monospace; color: #8b949e; background: #0d1117; padding: 5px; border-radius: 4px;">http://127.0.0.1:8081?url=http://127.0.0.1:22/</p>
+                
+                <details>
+                    <summary>Business Impact</summary>
+                    <p style="color: #c9d1d9;">The server can be used as a proxy to reach internal port 22 (SSH). This allows attackers to fingerprint and attack internal services, dump database contents, or access internal APIs not exposed to the internet.</p>
+                </details>
+                
+                <details>
+                    <summary>Technical Evidence</summary>
+                    <pre>Parameter 'url' → http://127.0.0.1:22/ responded with service indicators.</pre>
+                </details>
+            
+                <details open style="border-color: #3fb950;">
+                    <summary style="color: #3fb950;">Expert Remediation Guide</summary>
+                    <ul style="color: #c9d1d9; margin-top: 10px;">
+            <li>Block all server-side requests to internal/private IP ranges.</li><li>Implement network-level segmentation between web and database tiers.</li><li>Use an outbound proxy with strict allow-listing for web server outbound calls.</li><li>Require authentication on all internal services (never run unauthenticated Redis/MongoDB).</li><li>Monitor and alert on unexpected outbound connections from web servers.</li>
+                    </ul>
+                </details>
+            </div>
+            
+            <div class="vuln medium">
+                <h3><span class="badge badge-medium">MEDIUM</span> Denial-of-Service (DoS) — No Rate Limiting</h3>
+                <p style="margin-bottom: 5px;"><strong>Technical Risk:</strong> Missing Rate Limiting Controls</p>
+                <p style="font-family: monospace; color: #8b949e; background: #0d1117; padding: 5px; border-radius: 4px;">http://127.0.0.1:8081</p>
+                
+                <details>
+                    <summary>Business Impact</summary>
+                    <p style="color: #c9d1d9;">Without rate limiting, an attacker can flood the server with thousands of requests per second, consuming CPU/memory resources and making the service unavailable to legitimate users (Application-layer DoS / HTTP Flood attack).</p>
+                </details>
+                
+                <details>
+                    <summary>Technical Evidence</summary>
+                    <pre>No rate-limiting headers found (X-RateLimit-Limit, Retry-After, etc.). 5 consecutive rapid requests all returned HTTP 200.</pre>
+                </details>
+            
+                <details open style="border-color: #3fb950;">
+                    <summary style="color: #3fb950;">Expert Remediation Guide</summary>
+                    <ul style="color: #c9d1d9; margin-top: 10px;">
+            <li>Implement rate limiting at the web server or application layer (e.g., Nginx limit_req).</li><li>Use a CDN/WAF with built-in DDoS protection (Cloudflare, AWS Shield).</li><li>Add CAPTCHA challenges for repeated/automated requests.</li><li>Set connection limits per IP on your load balancer.</li><li>Return 429 Too Many Requests with a Retry-After header when limits are exceeded.</li>
+                    </ul>
+                </details>
+            </div>
+            
+            </div>
+            <footer style="text-align: center; margin-top: 40px; color: #8b949e; font-size: 0.8em;">
+                Generated by WebHunter Pro Framework &copy; 2023
+            </footer>
+        </body>
+        </html>
+        
